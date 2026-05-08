@@ -1,0 +1,99 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+object Tower {
+    # cost: int
+    # raduis: int
+    # cadence: int
+    # x: int
+    # y: int
+    # time: int
+    --
+    + {abstract}attackBloon(b: Bloon)
+    + Tower(x: int, y: int)
+    + getCost(): int
+    + getRaduis(): int
+    + getCadence(): int
+    + getX(): int
+    + getY(): int
+    + canAttack(): boolean
+    + increaseTime(t: int)
+    + initialiseTime()
+    + displayTower()
+    + displaySimpleTower()
+    + toString(): String
+    + {abstract}upgradeCadence()
+    + {abstract}upgradeRaduis()
+    + {abstract}void downgradeCadence()
+    + {abstract}void downgradeRaduis()
+}
+
+object ProjectileTower {
+    # projectile: Projectile
+    --
+    + ProjectileTower(x: int, y: int)
+    + changeProjectile(projectile: Projectile)
+    + displayTower()
+}
+
+object EffectTower {
+    --
+    + EffectTower(x: int, y: int)
+    + applyEffect(b: Bloon)
+}
+
+object BombTower {
+    --
+    + BombTower(x: int, y: int)
+}
+
+object DartTower {
+    --
+    + DartTower(x: int, y: int)
+}
+
+object GorillaTower {
+    --
+    + GorillaTower(x: int, y: int)
+}
+
+object MonkeyTower {
+    --
+    + MonkeyTower(x: int, y: int)
+}
+
+object NeedleTower {
+    --
+    + NeedleTower(x: int, y: int)
+}
+
+object IceTower {
+    {static} nbTimeABlooonCanBeTouched: int
+    - touchedBloon: Map<Bloon, Integer>
+    --
+    + IceTower(x: int, y: int)
+}
+
+object SlowTower {
+    {static} nbTimeABlooonCanBeTouched: int
+    {static} slowEffect: int
+    - touchedBloon: Map<Bloon, Integer>
+    --
+    + SlowTower(x: int, y: int)
+}
+
+' Relations de hiérarchie
+Tower <|-- EffectTower
+Tower <|-- ProjectileTower
+
+ProjectileTower <|-- BombTower
+ProjectileTower <|-- DartTower
+ProjectileTower <|-- GorillaTower
+ProjectileTower <|-- MonkeyTower
+ProjectileTower <|-- NeedleTower
+
+EffectTower <|-- IceTower
+EffectTower <|-- SlowTower
+
+
+@enduml
